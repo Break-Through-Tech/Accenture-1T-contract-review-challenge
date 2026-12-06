@@ -1,8 +1,8 @@
 # Contract Clause Detection and Risk Triage (Accenture 1T, Break Through Tech AI Studio)
 
-An NLP pipeline that reads commercial contracts, finds the clauses legal and procurement teams care about most, and (in progress) scores them Low / Medium / High risk so reviewers know which contracts to open first. Built on the CUAD dataset by a team of seven Break Through Tech AI Fellows for Accenture.
+An NLP pipeline that reads commercial contracts, finds the clauses legal and procurement teams care about most, and scores them Low / Medium / High risk so reviewers know which contracts to open first. Built on the CUAD dataset by a team of seven Break Through Tech AI Fellows for Accenture.
 
-**Headline result:** a fine-tuned Legal-BERT classifier reaches **0.803 macro F1** on the official CUAD test split across 10 priority clause categories, up from **0.683** for the best TF-IDF baseline. At the contract level it reaches **0.896 macro F1**, a gain of **+6.7 points** over the baseline with a paired 95% interval of +2.5 to +11.1.
+**Headline result:** a fine-tuned Legal-BERT classifier reaches **0.803 macro F1** on the official CUAD test split across 10 priority clause categories, up from **0.683** for the best TF-IDF baseline. At the contract level it reaches **0.896 macro F1**, a gain of **+6.7 points** over the baseline with a paired 95% interval of +2.5 to +11.1. On top of the classifier, an explainable risk layer ranks contracts for review: the model-driven ranking matches the ranking from expert-annotated clauses with a **0.91 Spearman correlation**, and **83%** of the clauses it marks High are High in the reference.
 
 ---
 
@@ -27,6 +27,8 @@ An NLP pipeline that reads commercial contracts, finds the clauses legal and pro
 - Lifted the hardest categories the most: **Change Of Control 0.44 → 0.72**, **Termination For Convenience 0.55 → 0.75**, **Exclusivity 0.51 → 0.69** F1.
 - Kept evaluation honest: one shared scoring module for every model, thresholds tuned only on out-of-fold training predictions, contract-grouped folds to prevent leakage, and a test split that the code **refuses to score twice**.
 - Every prediction keeps its evidence span and character offsets, so a reviewer can see exactly which text triggered a flag.
+- Built the full chain **contract → clause register → risk level + rationale → contract triage score** in one command, with a rule-based scorer that cites the words behind every red flag.
+- Validated the risk layer and stress-tested it: clause risk levels match the reference **99.4%** of the time once a clause is detected (Cohen's κ 0.99), and the High/Medium boundary holds under **±10%** changes to every weight and cutoff.
 
 ---
 
@@ -46,7 +48,9 @@ An NLP pipeline that reads commercial contracts, finds the clauses legal and pro
 |---|---|---|
 | September | Data prep, EDA, chunking, TF-IDF and keyword baselines | ✅ Done |
 | October | Transformer selection, class imbalance, fine-tuning, error analysis | ✅ Done |
-| November | Risk-scoring layer, end-to-end pipeline, validation against advisor rankings | 🔄 In progress |
+| November | Risk rubric and scorer, clause register, triage pipeline, risk validation and sensitivity analysis | ✅ Done |
+
+All milestones are complete; Task 20 (risk validation) was the final task.
 
 ---
 
@@ -140,6 +144,35 @@ Precision / recall curves for every category: [`docs/evaluation-results/contract
 
 ---
 
+## ⚖️ Risk Scoring & Contract Triage
+
+CUAD has no risk labels, so risk is a separate, explainable rule-based layer on top of the classifier:
+
+| Step | What happens | Write-up |
+|---|---|---|
+| Rubric | Base points per category, plus the single highest red flag found in the evidence (e.g. a carve-out from the liability cap, or termination for convenience with no notice). Low / Medium / High bands. | [`docs/risk-rubric.md`](docs/risk-rubric.md) |
+| Clause register | Model chunks merged into one clause per category, with an evidence excerpt and a confidence check. | [`docs/clause-register.md`](docs/clause-register.md) |
+| Triage | Contract score = the worst clause per category (High weighted 1.5×) + 0.5 if an expected liability cap is missing. Contracts are ranked, and the rationale for each is kept. | [`docs/triage.md`](docs/triage.md) |
+| Validation | Agreement, High-risk recall / precision and sensitivity analysis. | [`docs/risk-validation.md`](docs/risk-validation.md) |
+
+**Validation.** The advisor's hand-ranked clauses were never collected, so the reference is the same rubric applied to CUAD's expert-annotated clause spans. This measures how faithfully the model pipeline reproduces the rubric on the 102 test contracts, not whether the rubric matches a lawyer's judgment.
+
+| Metric | Value |
+|---|---:|
+| Spearman correlation of contract triage scores | **0.91** |
+| Same risk level, once the model detects the clause (Cohen's κ) | **99.4%** (0.99) |
+| Same worst risk level per contract (Cohen's κ) | 89% (0.79) |
+| High-risk precision, clause / contract | **0.83** / **0.91** |
+| High-risk recall, clause / contract | 0.69 / 0.77 |
+
+**What we learned**
+
+- **Scoring is not the bottleneck; detection is.** All remaining High-risk misses are Uncapped Liability clauses the model never found.
+- **Reading every red-flag hit by hand paid off.** The review found 7 false High clauses (for-cause termination read as termination for convenience) and 5 missed convenience-termination rights. Fixing them raised High-risk precision from 0.53 to 0.83 without losing a true High clause.
+- **The cutoffs needed a margin.** The cutoffs originally sat on the band edges, so a tiny weight change flipped whole categories at once. At the band midpoints, no single ±10% change to a weight or cutoff moves any clause, and contract rankings stay above 0.98 Spearman even at ±20%.
+
+---
+
 ## 👩🏽‍💻 Setup and Installation
 
 **Requirements:** Python 3.12+, [uv](https://docs.astral.sh/uv/getting-started/installation/), and a GPU (Colab or Kaggle T4 is enough) for full transformer training. Everything else runs on CPU.
@@ -202,6 +235,13 @@ uv run --locked python -B -m scripts.final_training test --checkpoint FINAL/chec
 uv run --locked python -B -m scripts.evaluation_report                                                    # contract-level metrics, intervals, PR curves
 ```
 
+**7. Risk scoring, triage and validation** (CPU, no GPU needed on the test split)
+
+```sh
+uv run --locked python -B -m scripts.triage_pipeline   # clause register > clause risk > ranked contracts (~4 min)
+uv run --locked python -B -m scripts.risk_validation   # agreement, High-risk metrics, sensitivity (~3 min)
+```
+
 Model weights (~440 MB) are not stored in Git. Dependencies are managed with `uv add <package>`; commit both `pyproject.toml` and `uv.lock`.
 
 ---
@@ -236,12 +276,20 @@ Each task has a write-up in [`docs/`](docs/) with the exact commands, decisions 
 | `src/imbalance.py` | Imbalance strategies and paired bootstrap comparison |
 | `src/train.py` | Training CLI (`python -m src.train --help`) |
 | `src/final_training.py` | Sweep, config selection, final fit, checkpointing, one-time test scoring |
+| `src/clause_register.py` | `score_chunks`, `build_register` (one clause per category, with evidence excerpt and confidence check) |
+| `src/risk.py` | `score_clause`, rubric `BASE` points and red-flag `ADJUSTMENTS`, `level_for` |
+| `src/triage.py` | `gold_register`, `score_register`, `missing_cap_check`, `triage` (ranked contracts) |
+| `src/risk_validation.py` | Clause pairing, κ and High-risk metrics with bootstrap intervals, sensitivity analysis |
 
 ---
 
-## 🚀 Next Steps
+## 🚀 Future Work
 
-- **Advisor check of the risk rubric.** The rule-based risk layer is built and validated against the rubric applied to CUAD gold spans ([risk validation](docs/risk-validation.md): Spearman 0.91, κ 0.99 on detected clauses, High-risk precision 0.83 / recall 0.69, High/Medium boundary stable to ±10%). A 25–30 clause advisor sample would test the rubric itself, especially whether every Uncapped Liability clause should be High.
+The project is complete. These are the most useful extensions:
+
+- **Advisor check of the risk rubric.** A 25–30 clause sample hand-ranked by the advisor would test the rubric itself, which our validation cannot do. The main question is whether every Uncapped Liability clause should be High.
+- **Detection recall for Uncapped Liability**, the main source of missed High-risk clauses.
+- **A stronger scorer:** check who holds a right, negation, and conditions stated in an earlier sentence.
 - **Calibrate probabilities** before using them as risk inputs.
 - **Targeted fixes for confused clause families** (Cap vs. Uncapped Liability, Exclusivity vs. Non-Compete) through post-processing rules and an annotation-quality pass on the weakest categories.
 - **More seeds** to firm up the model-selection and final results.
