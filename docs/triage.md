@@ -66,36 +66,39 @@ level weight: Low 1.0, Medium 1.0, High 1.5
 
 ## Results on the 102 test contracts
 
+With the Task #20 scorer fixes (see [risk-validation.md](risk-validation.md)).
+
 | | Gold spans | Model register |
 |---|---:|---:|
 | Clauses | 731 | 497 |
-| Low / Medium / High | 339 / 376 / 16 | 240 / 238 / 19 |
-| Clauses flagged for review | 16 | 22 |
-| Contracts with a High clause | 13 | 16 |
+| Low / Medium / High | 339 / 376 / 16 | 240 / 245 / 12 |
+| Clauses flagged for review | 16 | 15 |
+| Contracts with a High clause | 13 | 11 |
 | Missing-cap penalty applied | 58 | 55 |
 | Cap check unresolved | 0 | 1 |
-| Median / max triage score | 5.5 / 25.0 | 5.5 / 23.0 |
+| Median / max triage score | 5.5 / 25.0 | 5.5 / 20.0 |
 
 ### Does the model-driven ranking match the gold ranking?
 
 | Metric | Value |
 |---|---:|
-| Spearman correlation of triage scores | **0.89** |
+| Spearman correlation of triage scores | **0.91** |
 | Top-10 overlap | **8 / 10** |
-| Top-20 overlap | 13 / 20 |
-| Mean absolute rank difference | 8.5 places |
-| Same worst level (Low/Medium/High) | 84% |
+| Top-20 overlap | 14 / 20 |
+| Mean absolute rank difference | 7.9 places |
+| Same worst level (Low/Medium/High) | 89% |
 
 For model clauses that overlap a gold clause of the same category (421 pairs), the risk
-level agrees **98%** of the time. The only real disagreement is **Termination For
-Convenience (76%)**: in 6 of 25 pairs the model scores higher, because its excerpt or
-window also includes "may terminate ... immediately" wording that usually belongs to a
-termination-for-breach provision next door, which fires the +2 no-notice rule.
+level agrees **99.8%** of the time. Before Task #20 this was 98%, with **Termination For
+Convenience at 76%**: the model's excerpt or window often took in "may terminate ...
+immediately" wording from a termination-for-breach provision next door, which fired the +2
+no-notice rule. Task #20 made that rule skip conditional and for-cause termination;
+Termination For Convenience now agrees 100%.
 
 ### What the numbers say
 
 - **Switching from gold spans to the model barely changes who reviewers open first.** Eight of
-  the top 10 contracts are the same and the scores correlate at 0.89.
+  the top 10 contracts are the same and the scores correlate at 0.91.
 - **Base points drive most of the score.** Red flags fire on only ~4% of clauses
   (mostly Termination For Convenience). The Task #17 patterns are deliberately narrow; widening
   them (e.g. more "unlimited liability" wordings) is the main lever for a more discriminating
@@ -104,8 +107,11 @@ termination-for-breach provision next door, which fires the +2 no-notice rule.
   clause, so the 0.5 penalty affects mostly the low end of the ranking, as the rubric intended.
 - **Known gaps:**
   - The scorer does not check negation or who holds the right (rubric section 2 asks for this).
+    Since Task #20 it does skip termination rights that depend on a condition, breach or
+    mutual agreement in the same provision.
   - The damages-exclusion check only sees the 10 priority categories, not the whole contract.
-  - The triage weights are unvalidated until the advisor rankings come back.
+  - The triage weights are not validated against advisor judgment (no advisor rankings were
+    collected). Task #20 showed the ranking is insensitive to ±20% changes in them.
 
 ## Files
 
@@ -128,4 +134,4 @@ uv run --locked ruff check --no-cache src/risk.py src/triage.py scripts/triage_p
 adjustment only, unscorable clauses, confidence routing with the equal-boundary rule, invalid
 inputs, CUAD skipping the confidence check), gold span merging, excerpt-over-window scoring,
 every missing-cap branch, the triage formula, ranking and tie-breaks, and the ranking
-comparison. The full suite (288 tests) passes.
+comparison. The full suite (319 tests, after Task #20) passes.
