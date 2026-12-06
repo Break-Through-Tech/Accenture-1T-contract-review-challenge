@@ -1,0 +1,11 @@
+category,gold_clauses,model_clauses,detected,level_agreement_matched,model_higher,model_lower,gold_high,model_high,model_high_confirmed
+Cap On Liability,117,69,105,0.9714,3,0,0,0,0
+Uncapped Liability,16,12,11,1.0,0,0,16,12,10
+Governing Law,90,94,88,1.0,0,0,0,0,0
+Anti-Assignment,135,87,119,1.0,0,0,0,0,0
+Change Of Control,62,31,47,1.0,3,0,0,0,0
+Termination For Convenience,41,32,29,1.0,0,1,0,0,0
+Exclusivity,78,49,64,1.0,0,0,0,0,0
+Non-Compete,57,42,51,1.0,0,0,0,0,0
+Renewal Term,31,30,30,1.0,0,0,0,0,0
+Audit Rights,104,51,96,0.9896,1,0,0,0,0

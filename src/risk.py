@@ -27,11 +27,19 @@ BASE = {
     "Audit Rights": 1,
 }
 
-# Score -> level (rubric: 0-1 Low, 2-3 Medium, 4-6 High)
-def level_for(score: int) -> str:
-    if score >= 4:
+# Score -> level (rubric: 0-1 Low, 2-3 Medium, 4-6 High).
+# The cutoffs sit midway between bands, not on a band edge. Every integer score the rubric
+# can produce lands in the same level either way, but base points 2 and 4 sit exactly on
+# the edge cutoffs, so Task #20 found that any small cut in a weight (or rise in a cutoff)
+# moved every clause of that category at once. The midpoints give each band a 0.5 margin.
+MEDIUM_CUTOFF = 1.5
+HIGH_CUTOFF = 3.5
+
+
+def level_for(score: float) -> str:
+    if score >= HIGH_CUTOFF:
         return "High"
-    if score >= 2:
+    if score >= MEDIUM_CUTOFF:
         return "Medium"
     return "Low"
 
@@ -43,16 +51,68 @@ class Adjustment:
     categories: frozenset[str]
     pattern: str
     why: str
+    # Rubric section 2: tie the phrase to the operative right in its sentence or provision.
+    # ``context`` must match somewhere in the sentence holding the match; ``exclude`` must
+    # not match in the provision (sentence part up to ";") holding it.
+    context: str = ""
+    exclude: str = ""
     regex: re.Pattern = field(init=False, repr=False, compare=False)
 
     def __post_init__(self):
-        object.__setattr__(
-            self, "regex", re.compile(self.pattern.replace(" ", r"\s+"), re.IGNORECASE)
-        )
+        for attr in ("pattern", "context", "exclude"):
+            src = getattr(self, attr)
+            rx = re.compile(src.replace(" ", r"\s+"), re.IGNORECASE) if src else None
+            object.__setattr__(self, "regex" if attr == "pattern" else f"_{attr}_rx", rx)
+
+    def find(self, text: str) -> str | None:
+        """Trigger text of the first match whose context passes, whitespace-normalised."""
+        pos = 0
+        while (m := self.regex.search(text, pos)) is not None:
+            # a rejected match is retried one character later, not after its end: a lazy
+            # match that starts in an earlier provision can hide a valid one inside it
+            pos = m.start() + 1
+            if self._context_rx and not self._context_rx.search(
+                    _around(text, m.start(), m.end(), SENTENCE_END)):
+                continue
+            if self._exclude_rx and self._exclude_rx.search(
+                    _around(text, m.start(), m.end(), PROVISION_END)):
+                continue
+            return " ".join(m.group(0).split())
+        return None
+
+
+# A sentence ends at . ! ? before a capital, digit or bracket; a provision also at ";"
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[\"'(\[A-Z0-9])|\n\s*\n")
+PROVISION_END = re.compile(SENTENCE_END.pattern + r"|(?<=;)\s+")
+
+
+def _around(text: str, start: int, end: int, boundary: re.Pattern) -> str:
+    """The sentence (or provision) of ``text`` containing ``text[start:end]``."""
+    lo, hi = 0, len(text)
+    for b in boundary.finditer(text):
+        if b.end() <= start:
+            lo = b.end()
+        elif b.start() >= end:
+            hi = b.start()
+            break
+    return text[lo:hi]
 
 
 TERMINATE = r"terminat(e|ion|ing)"
 MAY = r"(may|can|shall have the right to|is entitled to|reserves the right to)"
+# "may, at its option, terminate", "may at any time terminate"
+MAY_ADVERB = rf"{MAY},? (at (its|their) (sole )?(option|election|discretion),? |at any time,? )?"
+CONVENIENCE = (r"(without cause|for (its |their )?convenience|for any (or no )?reason|for no reason"
+               r"|at any time|at (its|their|the) (sole )?(option|discretion|election))")
+# "immediately" as timing of the termination, not "in the 12 months immediately prior"
+IMMEDIATE = (r"immediately(?! (prior|before|after|following|preceding|thereafter))"
+             r"|immediate effect|without (prior |any )?notice")
+# A termination that depends on a condition or the other party's fault is not for convenience
+FOR_CAUSE = (r"\bif\b|\bin the event\b|\bshould\b|\bupon the occurrence\b|\bin case\b"
+             r"|\b(for|with) cause\b")
+FOR_CAUSE_BROAD = FOR_CAUSE + r"|\bbreach|\bdefault|\binsolven|\bbankrupt|\bfail(s|ed|ure)?\b"
+MUTUAL = (r"\bmutual|\bby (written )?agreement\b|\bagreement of (both|the) parties"
+          r"|\bconsent of (both|the) parties")
 
 # Section 2 of the rubric: red flags. Only the highest one that matches counts.
 ADJUSTMENTS: tuple[Adjustment, ...] = (
@@ -67,8 +127,9 @@ ADJUSTMENTS: tuple[Adjustment, ...] = (
     Adjustment(
         "immediate_termination", 2,
         frozenset({"Termination For Convenience"}),
-        near(rf"{MAY} {TERMINATE}", r"immediately|immediate effect|without (prior |any )?notice", 80),
+        near(rf"{MAY_ADVERB}{TERMINATE}", IMMEDIATE, 80),
         "Termination for convenience with no notice or immediate effect.",
+        exclude=f"{FOR_CAUSE_BROAD}|{MUTUAL}",
     ),
     Adjustment(
         "renewal_no_opt_out", 2,
@@ -81,12 +142,16 @@ ADJUSTMENTS: tuple[Adjustment, ...] = (
         frozenset({"Anti-Assignment", "Change Of Control", "Termination For Convenience"}),
         r"sole (and absolute )?discretion",
         "A party decides in its sole discretion on assignment, change of control or termination.",
+        context=r"assign|transfer|control|merger|acqui|terminat",
     ),
     Adjustment(
         "active_termination_right", 1,
         frozenset({"Termination For Convenience"}),
-        rf"{MAY} {TERMINATE}{ANY}{{0,100}}?(without cause|for (its |their )?convenience|for any reason|at any time)",
+        rf"{MAY_ADVERB}{TERMINATE}{ANY}{{0,150}}?{CONVENIENCE}"
+        rf"|{MAY},? (at any time|at (its|their) (sole )?(option|election|discretion)),? {TERMINATE}"
+        rf"|(may|can) be terminated{ANY}{{0,150}}?{CONVENIENCE}",
         "An active right to terminate without cause or for convenience.",
+        exclude=f"{FOR_CAUSE}|{MUTUAL}",
     ),
     Adjustment(
         "audit_without_notice", 1,
@@ -130,15 +195,28 @@ def review_boundary(threshold: float) -> float:
     return round(float(threshold) + REVIEW_MARGIN * (1 - float(threshold)), 6)
 
 
-def best_adjustment(category: str, text: str) -> tuple[Adjustment | None, str]:
-    """Highest-point red flag for this category that matches ``text`` (ties: rubric order)."""
-    best, trigger = None, ""
+def matching_adjustments(category: str, text: str) -> list[tuple[Adjustment, str]]:
+    """Every red flag for this category that ``text`` supports, with its trigger text.
+
+    Task #20's sensitivity analysis needs all of them, not just the best one, because
+    changing the adjustment weights can change which one is highest.
+    """
+    out = []
     for adj in ADJUSTMENTS:
         if category not in adj.categories:
             continue
-        m = adj.regex.search(text)
-        if m and (best is None or adj.points > best.points):
-            best, trigger = adj, " ".join(m.group(0).split())
+        trigger = adj.find(text)
+        if trigger is not None:
+            out.append((adj, trigger))
+    return out
+
+
+def best_adjustment(category: str, text: str) -> tuple[Adjustment | None, str]:
+    """Highest-point red flag for this category that matches ``text`` (ties: rubric order)."""
+    best, trigger = None, ""
+    for adj, t in matching_adjustments(category, text):
+        if best is None or adj.points > best.points:
+            best, trigger = adj, t
     return best, trigger
 
 

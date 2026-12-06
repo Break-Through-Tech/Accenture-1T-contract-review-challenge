@@ -1,0 +1,353 @@
+param,factor,clauses,clauses_changed,pct_changed,moved_up,moved_down,high_before,high_after,medium_high_boundary_crossings,contracts_worst_level_changed,contract_spearman_vs_baseline,top10_overlap,mean_abs_rank_change,source,cutoffs
+base:Cap On Liability,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+base:Cap On Liability,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+base:Cap On Liability,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+base:Cap On Liability,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+base:Uncapped Liability,0.8,731,14,0.0192,0,14,16,2,14,12,0.9904,0.6,1.902,gold,midpoint
+base:Uncapped Liability,0.9,731,0,0.0,0,0,16,16,0,0,0.9996,0.9,0.4118,gold,midpoint
+base:Uncapped Liability,1.1,731,0,0.0,0,0,16,16,0,0,0.9997,1.0,0.098,gold,midpoint
+base:Uncapped Liability,1.2,731,0,0.0,0,0,16,16,0,0,0.9991,1.0,0.2745,gold,midpoint
+base:Governing Law,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+base:Governing Law,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+base:Governing Law,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+base:Governing Law,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+base:Anti-Assignment,0.8,731,0,0.0,0,0,16,16,0,0,0.9987,1.0,1.1765,gold,midpoint
+base:Anti-Assignment,0.9,731,0,0.0,0,0,16,16,0,0,0.9987,1.0,1.1765,gold,midpoint
+base:Anti-Assignment,1.1,731,0,0.0,0,0,16,16,0,0,0.9987,1.0,0.3529,gold,midpoint
+base:Anti-Assignment,1.2,731,0,0.0,0,0,16,16,0,0,0.9987,1.0,0.3529,gold,midpoint
+base:Change Of Control,0.8,731,0,0.0,0,0,16,16,0,0,0.9989,1.0,0.8824,gold,midpoint
+base:Change Of Control,0.9,731,0,0.0,0,0,16,16,0,0,0.9989,1.0,0.8824,gold,midpoint
+base:Change Of Control,1.1,731,0,0.0,0,0,16,16,0,0,0.9989,0.9,0.6275,gold,midpoint
+base:Change Of Control,1.2,731,0,0.0,0,0,16,16,0,0,0.9989,0.9,0.6275,gold,midpoint
+base:Termination For Convenience,0.8,731,0,0.0,0,0,16,16,0,0,0.999,0.9,0.5686,gold,midpoint
+base:Termination For Convenience,0.9,731,0,0.0,0,0,16,16,0,0,0.999,0.9,0.5686,gold,midpoint
+base:Termination For Convenience,1.1,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.9608,gold,midpoint
+base:Termination For Convenience,1.2,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.9608,gold,midpoint
+base:Exclusivity,0.8,731,0,0.0,0,0,16,16,0,0,0.9986,1.0,0.5882,gold,midpoint
+base:Exclusivity,0.9,731,0,0.0,0,0,16,16,0,0,0.9986,1.0,0.5882,gold,midpoint
+base:Exclusivity,1.1,731,0,0.0,0,0,16,16,0,0,0.9986,0.9,1.2549,gold,midpoint
+base:Exclusivity,1.2,731,0,0.0,0,0,16,16,0,0,0.9986,0.9,1.2549,gold,midpoint
+base:Non-Compete,0.8,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.3922,gold,midpoint
+base:Non-Compete,0.9,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.3922,gold,midpoint
+base:Non-Compete,1.1,731,0,0.0,0,0,16,16,0,0,0.999,0.9,1.0196,gold,midpoint
+base:Non-Compete,1.2,731,0,0.0,0,0,16,16,0,0,0.999,0.9,1.0196,gold,midpoint
+base:Renewal Term,0.8,731,0,0.0,0,0,16,16,0,0,0.9993,1.0,0.2941,gold,midpoint
+base:Renewal Term,0.9,731,0,0.0,0,0,16,16,0,0,0.9993,1.0,0.2941,gold,midpoint
+base:Renewal Term,1.1,731,0,0.0,0,0,16,16,0,0,0.9993,0.9,0.8824,gold,midpoint
+base:Renewal Term,1.2,731,0,0.0,0,0,16,16,0,0,0.9993,0.9,0.8824,gold,midpoint
+base:Audit Rights,0.8,731,0,0.0,0,0,16,16,0,0,0.9987,1.0,0.902,gold,midpoint
+base:Audit Rights,0.9,731,0,0.0,0,0,16,16,0,0,0.9987,1.0,0.902,gold,midpoint
+base:Audit Rights,1.1,731,0,0.0,0,0,16,16,0,0,0.9987,0.9,0.902,gold,midpoint
+base:Audit Rights,1.2,731,0,0.0,0,0,16,16,0,0,0.9987,0.9,0.902,gold,midpoint
+adj:liability_carve_out,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:liability_carve_out,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:liability_carve_out,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:liability_carve_out,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:immediate_termination,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:immediate_termination,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:immediate_termination,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:immediate_termination,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:renewal_no_opt_out,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:renewal_no_opt_out,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:renewal_no_opt_out,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:renewal_no_opt_out,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:sole_discretion,0.8,731,0,0.0,0,0,16,16,0,0,0.9997,1.0,0.1765,gold,midpoint
+adj:sole_discretion,0.9,731,0,0.0,0,0,16,16,0,0,0.9997,1.0,0.1765,gold,midpoint
+adj:sole_discretion,1.1,731,0,0.0,0,0,16,16,0,0,0.9993,1.0,0.4314,gold,midpoint
+adj:sole_discretion,1.2,731,0,0.0,0,0,16,16,0,0,0.9993,1.0,0.4314,gold,midpoint
+adj:active_termination_right,0.8,731,0,0.0,0,0,16,16,0,0,0.9995,0.9,0.6275,gold,midpoint
+adj:active_termination_right,0.9,731,0,0.0,0,0,16,16,0,0,0.9995,0.9,0.6275,gold,midpoint
+adj:active_termination_right,1.1,731,0,0.0,0,0,16,16,0,0,0.9991,1.0,0.5294,gold,midpoint
+adj:active_termination_right,1.2,731,0,0.0,0,0,16,16,0,0,0.9991,1.0,0.5294,gold,midpoint
+adj:audit_without_notice,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:audit_without_notice,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+adj:audit_without_notice,1.1,731,0,0.0,0,0,16,16,0,0,1.0,0.9,0.0784,gold,midpoint
+adj:audit_without_notice,1.2,731,0,0.0,0,0,16,16,0,0,1.0,0.9,0.0784,gold,midpoint
+base:*,0.8,731,14,0.0192,0,14,16,2,14,12,0.9934,0.7,1.7255,gold,midpoint
+base:*,0.9,731,0,0.0,0,0,16,16,0,0,0.999,0.9,0.6471,gold,midpoint
+base:*,1.1,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.8039,gold,midpoint
+base:*,1.2,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.8039,gold,midpoint
+adj:*,0.8,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.8039,gold,midpoint
+adj:*,0.9,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.8039,gold,midpoint
+adj:*,1.1,731,0,0.0,0,0,16,16,0,0,0.999,0.9,0.6471,gold,midpoint
+adj:*,1.2,731,0,0.0,0,0,16,16,0,0,0.999,0.9,0.6471,gold,midpoint
+cutoff:medium,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+cutoff:medium,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+cutoff:medium,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+cutoff:medium,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+cutoff:high,0.8,731,24,0.0328,24,0,16,40,24,14,0.9912,1.0,2.6863,gold,midpoint
+cutoff:high,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+cutoff:high,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+cutoff:high,1.2,731,14,0.0192,0,14,16,2,14,12,0.9947,0.6,1.5294,gold,midpoint
+triage:high_weight,0.8,731,0,0.0,0,0,16,16,0,0,0.9985,0.8,0.7255,gold,midpoint
+triage:high_weight,0.9,731,0,0.0,0,0,16,16,0,0,0.9996,0.9,0.4118,gold,midpoint
+triage:high_weight,1.1,731,0,0.0,0,0,16,16,0,0,0.9997,1.0,0.098,gold,midpoint
+triage:high_weight,1.2,731,0,0.0,0,0,16,16,0,0,0.9991,1.0,0.2745,gold,midpoint
+triage:missing_cap,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+triage:missing_cap,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+triage:missing_cap,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+triage:missing_cap,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,midpoint
+base:Cap On Liability,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0588,model,midpoint
+base:Cap On Liability,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0588,model,midpoint
+base:Cap On Liability,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+base:Cap On Liability,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+base:Uncapped Liability,0.8,497,12,0.0241,0,12,12,0,12,11,0.9905,0.8,1.6471,model,midpoint
+base:Uncapped Liability,0.9,497,0,0.0,0,0,12,12,0,0,0.9996,1.0,0.3725,model,midpoint
+base:Uncapped Liability,1.1,497,0,0.0,0,0,12,12,0,0,0.9996,1.0,0.1176,model,midpoint
+base:Uncapped Liability,1.2,497,0,0.0,0,0,12,12,0,0,0.999,1.0,0.2941,model,midpoint
+base:Governing Law,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+base:Governing Law,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+base:Governing Law,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+base:Governing Law,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+base:Anti-Assignment,0.8,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.4706,model,midpoint
+base:Anti-Assignment,0.9,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.4706,model,midpoint
+base:Anti-Assignment,1.1,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.2157,model,midpoint
+base:Anti-Assignment,1.2,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.2157,model,midpoint
+base:Change Of Control,0.8,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.5686,model,midpoint
+base:Change Of Control,0.9,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.5686,model,midpoint
+base:Change Of Control,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.4314,model,midpoint
+base:Change Of Control,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.4314,model,midpoint
+base:Termination For Convenience,0.8,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.4314,model,midpoint
+base:Termination For Convenience,0.9,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.4314,model,midpoint
+base:Termination For Convenience,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.7059,model,midpoint
+base:Termination For Convenience,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.7059,model,midpoint
+base:Exclusivity,0.8,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.5098,model,midpoint
+base:Exclusivity,0.9,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.5098,model,midpoint
+base:Exclusivity,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.6667,model,midpoint
+base:Exclusivity,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.6667,model,midpoint
+base:Non-Compete,0.8,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.2745,model,midpoint
+base:Non-Compete,0.9,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.2745,model,midpoint
+base:Non-Compete,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.8431,model,midpoint
+base:Non-Compete,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.8431,model,midpoint
+base:Renewal Term,0.8,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.3137,model,midpoint
+base:Renewal Term,0.9,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.3137,model,midpoint
+base:Renewal Term,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.7647,model,midpoint
+base:Renewal Term,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.7647,model,midpoint
+base:Audit Rights,0.8,497,0,0.0,0,0,12,12,0,0,0.9994,1.0,0.5686,model,midpoint
+base:Audit Rights,0.9,497,0,0.0,0,0,12,12,0,0,0.9994,1.0,0.5686,model,midpoint
+base:Audit Rights,1.1,497,0,0.0,0,0,12,12,0,0,0.9994,1.0,0.6078,model,midpoint
+base:Audit Rights,1.2,497,0,0.0,0,0,12,12,0,0,0.9994,1.0,0.6078,model,midpoint
+adj:liability_carve_out,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0392,model,midpoint
+adj:liability_carve_out,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0392,model,midpoint
+adj:liability_carve_out,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.098,model,midpoint
+adj:liability_carve_out,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.098,model,midpoint
+adj:immediate_termination,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+adj:immediate_termination,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+adj:immediate_termination,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+adj:immediate_termination,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+adj:renewal_no_opt_out,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+adj:renewal_no_opt_out,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+adj:renewal_no_opt_out,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+adj:renewal_no_opt_out,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+adj:sole_discretion,0.8,497,0,0.0,0,0,12,12,0,0,0.9998,1.0,0.098,model,midpoint
+adj:sole_discretion,0.9,497,0,0.0,0,0,12,12,0,0,0.9998,1.0,0.098,model,midpoint
+adj:sole_discretion,1.1,497,0,0.0,0,0,12,12,0,0,0.9998,1.0,0.1961,model,midpoint
+adj:sole_discretion,1.2,497,0,0.0,0,0,12,12,0,0,0.9998,1.0,0.1961,model,midpoint
+adj:active_termination_right,0.8,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.5294,model,midpoint
+adj:active_termination_right,0.9,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.5294,model,midpoint
+adj:active_termination_right,1.1,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.2157,model,midpoint
+adj:active_termination_right,1.2,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.2157,model,midpoint
+adj:audit_without_notice,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+adj:audit_without_notice,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+adj:audit_without_notice,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0392,model,midpoint
+adj:audit_without_notice,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0392,model,midpoint
+base:*,0.8,497,12,0.0241,0,12,12,0,12,11,0.9939,0.9,1.4314,model,midpoint
+base:*,0.9,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.4314,model,midpoint
+base:*,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.6275,model,midpoint
+base:*,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.6275,model,midpoint
+adj:*,0.8,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.6275,model,midpoint
+adj:*,0.9,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.6275,model,midpoint
+adj:*,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.4314,model,midpoint
+adj:*,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.4314,model,midpoint
+cutoff:medium,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+cutoff:medium,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+cutoff:medium,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+cutoff:medium,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+cutoff:high,0.8,497,21,0.0423,21,0,12,33,21,15,0.9917,1.0,2.4902,model,midpoint
+cutoff:high,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+cutoff:high,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+cutoff:high,1.2,497,12,0.0241,0,12,12,0,12,11,0.9949,0.9,1.2745,model,midpoint
+triage:high_weight,0.8,497,0,0.0,0,0,12,12,0,0,0.9986,0.9,0.6667,model,midpoint
+triage:high_weight,0.9,497,0,0.0,0,0,12,12,0,0,0.9996,1.0,0.3725,model,midpoint
+triage:high_weight,1.1,497,0,0.0,0,0,12,12,0,0,0.9996,1.0,0.1176,model,midpoint
+triage:high_weight,1.2,497,0,0.0,0,0,12,12,0,0,0.999,1.0,0.2941,model,midpoint
+triage:missing_cap,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+triage:missing_cap,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+triage:missing_cap,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+triage:missing_cap,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,midpoint
+base:Cap On Liability,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+base:Cap On Liability,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+base:Cap On Liability,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+base:Cap On Liability,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+base:Uncapped Liability,0.8,731,14,0.0192,0,14,16,2,14,12,0.9904,0.6,1.902,gold,edge
+base:Uncapped Liability,0.9,731,14,0.0192,0,14,16,2,14,12,0.9931,0.6,1.5686,gold,edge
+base:Uncapped Liability,1.1,731,0,0.0,0,0,16,16,0,0,0.9997,1.0,0.098,gold,edge
+base:Uncapped Liability,1.2,731,0,0.0,0,0,16,16,0,0,0.9991,1.0,0.2745,gold,edge
+base:Governing Law,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+base:Governing Law,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+base:Governing Law,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+base:Governing Law,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+base:Anti-Assignment,0.8,731,135,0.1847,0,135,16,16,0,17,0.9987,1.0,1.1765,gold,edge
+base:Anti-Assignment,0.9,731,135,0.1847,0,135,16,16,0,17,0.9987,1.0,1.1765,gold,edge
+base:Anti-Assignment,1.1,731,0,0.0,0,0,16,16,0,0,0.9987,1.0,0.3529,gold,edge
+base:Anti-Assignment,1.2,731,0,0.0,0,0,16,16,0,0,0.9987,1.0,0.3529,gold,edge
+base:Change Of Control,0.8,731,59,0.0807,0,59,16,16,0,0,0.9989,1.0,0.8824,gold,edge
+base:Change Of Control,0.9,731,59,0.0807,0,59,16,16,0,0,0.9989,1.0,0.8824,gold,edge
+base:Change Of Control,1.1,731,0,0.0,0,0,16,16,0,0,0.9989,0.9,0.6275,gold,edge
+base:Change Of Control,1.2,731,0,0.0,0,0,16,16,0,0,0.9989,0.9,0.6275,gold,edge
+base:Termination For Convenience,0.8,731,22,0.0301,0,22,16,16,0,0,0.999,0.9,0.5686,gold,edge
+base:Termination For Convenience,0.9,731,22,0.0301,0,22,16,16,0,0,0.999,0.9,0.5686,gold,edge
+base:Termination For Convenience,1.1,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.9608,gold,edge
+base:Termination For Convenience,1.2,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.9608,gold,edge
+base:Exclusivity,0.8,731,78,0.1067,0,78,16,16,0,3,0.9986,1.0,0.5882,gold,edge
+base:Exclusivity,0.9,731,78,0.1067,0,78,16,16,0,3,0.9986,1.0,0.5882,gold,edge
+base:Exclusivity,1.1,731,0,0.0,0,0,16,16,0,0,0.9986,0.9,1.2549,gold,edge
+base:Exclusivity,1.2,731,0,0.0,0,0,16,16,0,0,0.9986,0.9,1.2549,gold,edge
+base:Non-Compete,0.8,731,57,0.078,0,57,16,16,0,2,0.999,1.0,0.3922,gold,edge
+base:Non-Compete,0.9,731,57,0.078,0,57,16,16,0,2,0.999,1.0,0.3922,gold,edge
+base:Non-Compete,1.1,731,0,0.0,0,0,16,16,0,0,0.999,0.9,1.0196,gold,edge
+base:Non-Compete,1.2,731,0,0.0,0,0,16,16,0,0,0.999,0.9,1.0196,gold,edge
+base:Renewal Term,0.8,731,0,0.0,0,0,16,16,0,0,0.9993,1.0,0.2941,gold,edge
+base:Renewal Term,0.9,731,0,0.0,0,0,16,16,0,0,0.9993,1.0,0.2941,gold,edge
+base:Renewal Term,1.1,731,0,0.0,0,0,16,16,0,0,0.9993,0.9,0.8824,gold,edge
+base:Renewal Term,1.2,731,0,0.0,0,0,16,16,0,0,0.9993,0.9,0.8824,gold,edge
+base:Audit Rights,0.8,731,1,0.0014,0,1,16,16,0,0,0.9987,1.0,0.902,gold,edge
+base:Audit Rights,0.9,731,1,0.0014,0,1,16,16,0,0,0.9987,1.0,0.902,gold,edge
+base:Audit Rights,1.1,731,0,0.0,0,0,16,16,0,0,0.9987,0.9,0.902,gold,edge
+base:Audit Rights,1.2,731,0,0.0,0,0,16,16,0,0,0.9987,0.9,0.902,gold,edge
+adj:liability_carve_out,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:liability_carve_out,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:liability_carve_out,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:liability_carve_out,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:immediate_termination,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:immediate_termination,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:immediate_termination,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:immediate_termination,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:renewal_no_opt_out,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:renewal_no_opt_out,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:renewal_no_opt_out,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:renewal_no_opt_out,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:sole_discretion,0.8,731,0,0.0,0,0,16,16,0,0,0.9997,1.0,0.1765,gold,edge
+adj:sole_discretion,0.9,731,0,0.0,0,0,16,16,0,0,0.9997,1.0,0.1765,gold,edge
+adj:sole_discretion,1.1,731,0,0.0,0,0,16,16,0,0,0.9993,1.0,0.4314,gold,edge
+adj:sole_discretion,1.2,731,0,0.0,0,0,16,16,0,0,0.9993,1.0,0.4314,gold,edge
+adj:active_termination_right,0.8,731,0,0.0,0,0,16,16,0,0,0.9995,0.9,0.6275,gold,edge
+adj:active_termination_right,0.9,731,0,0.0,0,0,16,16,0,0,0.9995,0.9,0.6275,gold,edge
+adj:active_termination_right,1.1,731,0,0.0,0,0,16,16,0,0,0.9991,1.0,0.5294,gold,edge
+adj:active_termination_right,1.2,731,0,0.0,0,0,16,16,0,0,0.9991,1.0,0.5294,gold,edge
+adj:audit_without_notice,0.8,731,1,0.0014,0,1,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:audit_without_notice,0.9,731,1,0.0014,0,1,16,16,0,0,1.0,1.0,0.0,gold,edge
+adj:audit_without_notice,1.1,731,0,0.0,0,0,16,16,0,0,1.0,0.9,0.0784,gold,edge
+adj:audit_without_notice,1.2,731,0,0.0,0,0,16,16,0,0,1.0,0.9,0.0784,gold,edge
+base:*,0.8,731,366,0.5007,0,366,16,2,14,69,0.9934,0.7,1.7255,gold,edge
+base:*,0.9,731,366,0.5007,0,366,16,2,14,69,0.9934,0.7,1.7255,gold,edge
+base:*,1.1,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.8039,gold,edge
+base:*,1.2,731,0,0.0,0,0,16,16,0,0,0.999,1.0,0.8039,gold,edge
+adj:*,0.8,731,1,0.0014,0,1,16,16,0,0,0.999,1.0,0.8039,gold,edge
+adj:*,0.9,731,1,0.0014,0,1,16,16,0,0,0.999,1.0,0.8039,gold,edge
+adj:*,1.1,731,0,0.0,0,0,16,16,0,0,0.999,0.9,0.6471,gold,edge
+adj:*,1.2,731,0,0.0,0,0,16,16,0,0,0.999,0.9,0.6471,gold,edge
+cutoff:medium,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+cutoff:medium,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+cutoff:medium,1.1,731,352,0.4815,0,352,16,16,0,57,1.0,1.0,0.0,gold,edge
+cutoff:medium,1.2,731,352,0.4815,0,352,16,16,0,57,1.0,1.0,0.0,gold,edge
+cutoff:high,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+cutoff:high,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+cutoff:high,1.1,731,14,0.0192,0,14,16,2,14,12,0.9947,0.6,1.5294,gold,edge
+cutoff:high,1.2,731,14,0.0192,0,14,16,2,14,12,0.9947,0.6,1.5294,gold,edge
+triage:high_weight,0.8,731,0,0.0,0,0,16,16,0,0,0.9985,0.8,0.7255,gold,edge
+triage:high_weight,0.9,731,0,0.0,0,0,16,16,0,0,0.9996,0.9,0.4118,gold,edge
+triage:high_weight,1.1,731,0,0.0,0,0,16,16,0,0,0.9997,1.0,0.098,gold,edge
+triage:high_weight,1.2,731,0,0.0,0,0,16,16,0,0,0.9991,1.0,0.2745,gold,edge
+triage:missing_cap,0.8,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+triage:missing_cap,0.9,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+triage:missing_cap,1.1,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+triage:missing_cap,1.2,731,0,0.0,0,0,16,16,0,0,1.0,1.0,0.0,gold,edge
+base:Cap On Liability,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0588,model,edge
+base:Cap On Liability,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0588,model,edge
+base:Cap On Liability,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+base:Cap On Liability,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+base:Uncapped Liability,0.8,497,12,0.0241,0,12,12,0,12,11,0.9905,0.8,1.6471,model,edge
+base:Uncapped Liability,0.9,497,12,0.0241,0,12,12,0,12,11,0.9934,0.8,1.3725,model,edge
+base:Uncapped Liability,1.1,497,0,0.0,0,0,12,12,0,0,0.9996,1.0,0.1176,model,edge
+base:Uncapped Liability,1.2,497,0,0.0,0,0,12,12,0,0,0.999,1.0,0.2941,model,edge
+base:Governing Law,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+base:Governing Law,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+base:Governing Law,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+base:Governing Law,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+base:Anti-Assignment,0.8,497,87,0.1751,0,87,12,12,0,13,0.9997,1.0,0.4706,model,edge
+base:Anti-Assignment,0.9,497,87,0.1751,0,87,12,12,0,13,0.9997,1.0,0.4706,model,edge
+base:Anti-Assignment,1.1,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.2157,model,edge
+base:Anti-Assignment,1.2,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.2157,model,edge
+base:Change Of Control,0.8,497,28,0.0563,0,28,12,12,0,0,0.9995,1.0,0.5686,model,edge
+base:Change Of Control,0.9,497,28,0.0563,0,28,12,12,0,0,0.9995,1.0,0.5686,model,edge
+base:Change Of Control,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.4314,model,edge
+base:Change Of Control,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.4314,model,edge
+base:Termination For Convenience,0.8,497,17,0.0342,0,17,12,12,0,0,0.9995,1.0,0.4314,model,edge
+base:Termination For Convenience,0.9,497,17,0.0342,0,17,12,12,0,0,0.9995,1.0,0.4314,model,edge
+base:Termination For Convenience,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.7059,model,edge
+base:Termination For Convenience,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.7059,model,edge
+base:Exclusivity,0.8,497,49,0.0986,0,49,12,12,0,2,0.9995,1.0,0.5098,model,edge
+base:Exclusivity,0.9,497,49,0.0986,0,49,12,12,0,2,0.9995,1.0,0.5098,model,edge
+base:Exclusivity,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.6667,model,edge
+base:Exclusivity,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.6667,model,edge
+base:Non-Compete,0.8,497,42,0.0845,0,42,12,12,0,1,0.9995,1.0,0.2745,model,edge
+base:Non-Compete,0.9,497,42,0.0845,0,42,12,12,0,1,0.9995,1.0,0.2745,model,edge
+base:Non-Compete,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.8431,model,edge
+base:Non-Compete,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.8431,model,edge
+base:Renewal Term,0.8,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.3137,model,edge
+base:Renewal Term,0.9,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.3137,model,edge
+base:Renewal Term,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.7647,model,edge
+base:Renewal Term,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.7647,model,edge
+base:Audit Rights,0.8,497,1,0.002,0,1,12,12,0,0,0.9994,1.0,0.5686,model,edge
+base:Audit Rights,0.9,497,1,0.002,0,1,12,12,0,0,0.9994,1.0,0.5686,model,edge
+base:Audit Rights,1.1,497,0,0.0,0,0,12,12,0,0,0.9994,1.0,0.6078,model,edge
+base:Audit Rights,1.2,497,0,0.0,0,0,12,12,0,0,0.9994,1.0,0.6078,model,edge
+adj:liability_carve_out,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0392,model,edge
+adj:liability_carve_out,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0392,model,edge
+adj:liability_carve_out,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.098,model,edge
+adj:liability_carve_out,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.098,model,edge
+adj:immediate_termination,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+adj:immediate_termination,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+adj:immediate_termination,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+adj:immediate_termination,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+adj:renewal_no_opt_out,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+adj:renewal_no_opt_out,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+adj:renewal_no_opt_out,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+adj:renewal_no_opt_out,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+adj:sole_discretion,0.8,497,0,0.0,0,0,12,12,0,0,0.9998,1.0,0.098,model,edge
+adj:sole_discretion,0.9,497,0,0.0,0,0,12,12,0,0,0.9998,1.0,0.098,model,edge
+adj:sole_discretion,1.1,497,0,0.0,0,0,12,12,0,0,0.9998,1.0,0.1961,model,edge
+adj:sole_discretion,1.2,497,0,0.0,0,0,12,12,0,0,0.9998,1.0,0.1961,model,edge
+adj:active_termination_right,0.8,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.5294,model,edge
+adj:active_termination_right,0.9,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.5294,model,edge
+adj:active_termination_right,1.1,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.2157,model,edge
+adj:active_termination_right,1.2,497,0,0.0,0,0,12,12,0,0,0.9997,1.0,0.2157,model,edge
+adj:audit_without_notice,0.8,497,1,0.002,0,1,12,12,0,0,1.0,1.0,0.0,model,edge
+adj:audit_without_notice,0.9,497,1,0.002,0,1,12,12,0,0,1.0,1.0,0.0,model,edge
+adj:audit_without_notice,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0392,model,edge
+adj:audit_without_notice,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0392,model,edge
+base:*,0.8,497,236,0.4748,0,236,12,0,12,64,0.9939,0.9,1.4314,model,edge
+base:*,0.9,497,236,0.4748,0,236,12,0,12,64,0.9939,0.9,1.4314,model,edge
+base:*,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.6275,model,edge
+base:*,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.6275,model,edge
+adj:*,0.8,497,1,0.002,0,1,12,12,0,0,0.9995,1.0,0.6275,model,edge
+adj:*,0.9,497,1,0.002,0,1,12,12,0,0,0.9995,1.0,0.6275,model,edge
+adj:*,1.1,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.4314,model,edge
+adj:*,1.2,497,0,0.0,0,0,12,12,0,0,0.9995,1.0,0.4314,model,edge
+cutoff:medium,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+cutoff:medium,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+cutoff:medium,1.1,497,224,0.4507,0,224,12,12,0,53,1.0,1.0,0.0,model,edge
+cutoff:medium,1.2,497,224,0.4507,0,224,12,12,0,53,1.0,1.0,0.0,model,edge
+cutoff:high,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+cutoff:high,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+cutoff:high,1.1,497,12,0.0241,0,12,12,0,12,11,0.9949,0.9,1.2745,model,edge
+cutoff:high,1.2,497,12,0.0241,0,12,12,0,12,11,0.9949,0.9,1.2745,model,edge
+triage:high_weight,0.8,497,0,0.0,0,0,12,12,0,0,0.9986,0.9,0.6667,model,edge
+triage:high_weight,0.9,497,0,0.0,0,0,12,12,0,0,0.9996,1.0,0.3725,model,edge
+triage:high_weight,1.1,497,0,0.0,0,0,12,12,0,0,0.9996,1.0,0.1176,model,edge
+triage:high_weight,1.2,497,0,0.0,0,0,12,12,0,0,0.999,1.0,0.2941,model,edge
+triage:missing_cap,0.8,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+triage:missing_cap,0.9,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+triage:missing_cap,1.1,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge
+triage:missing_cap,1.2,497,0,0.0,0,0,12,12,0,0,1.0,1.0,0.0,model,edge

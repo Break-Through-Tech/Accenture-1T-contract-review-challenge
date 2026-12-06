@@ -1,0 +1,61 @@
+{
+  "task": 20,
+  "reference": "rubric applied to CUAD gold spans (advisor rankings were not collected)",
+  "bootstrap_resamples": 1000,
+  "joint_draws": 2000,
+  "agreement": {
+    "contracts": 102,
+    "spearman_triage_score": 0.9107097769243623,
+    "clause_pairs_matched": 640,
+    "clause_level_agreement_matched": 0.99375,
+    "clause_kappa_matched": 0.9879054737180275,
+    "clause_kappa_matched_linear": 0.9882877194908818,
+    "clause_pairs_end_to_end": 807,
+    "clause_level_agreement_end_to_end": 0.7881040892193308,
+    "clause_kappa_end_to_end": 0.64830507394674,
+    "clause_kappa_end_to_end_linear": 0.4940287812742581,
+    "contract_worst_level_agreement": 0.8921568627450981,
+    "contract_kappa_worst_level": 0.7846862406447899,
+    "contract_kappa_worst_level_linear": 0.8306945863125639,
+    "clause_high_gold": 16,
+    "clause_high_model": 12,
+    "clause_high_recall": 0.6875,
+    "clause_high_precision": 0.8333333333333334,
+    "contract_high_gold": 13,
+    "contract_high_model": 11,
+    "contract_high_recall": 0.7692307692307693,
+    "contract_high_precision": 0.9090909090909091,
+    "contract_high_recall_at_10": 0.6153846153846154,
+    "contract_high_recall_at_20": 0.8461538461538461,
+    "clause_high_f1": 0.7534246575342466,
+    "contract_high_f1": 0.8333333333333333
+  },
+  "clause_levels": {
+    "gold": {
+      "Medium": 376,
+      "Low": 339,
+      "High": 16
+    },
+    "model": {
+      "Medium": 245,
+      "Low": 240,
+      "High": 12
+    }
+  },
+  "adjustments": {
+    "gold": {
+      "": 704,
+      "active_termination_right": 17,
+      "sole_discretion": 5,
+      "liability_carve_out": 4,
+      "audit_without_notice": 1
+    },
+    "model": {
+      "": 475,
+      "active_termination_right": 14,
+      "sole_discretion": 4,
+      "liability_carve_out": 3,
+      "audit_without_notice": 1
+    }
+  }
+}

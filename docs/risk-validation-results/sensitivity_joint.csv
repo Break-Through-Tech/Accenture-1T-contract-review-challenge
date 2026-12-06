@@ -1,0 +1,9 @@
+cutoffs,source,spread,draws,clauses_changed_mean,clauses_changed_median,clauses_changed_p95,clauses_changed_max,pct_changed_mean,share_draws_any_change,share_draws_high_boundary_crossed,high_boundary_crossings_mean,contracts_worst_level_changed_mean,spearman_median,spearman_p05,top10_overlap_median,top10_overlap_p05,mean_abs_rank_change_mean
+midpoint,gold,0.1,2000,1.0665,0.0,14.0,24,0.0015,0.092,0.092,1.0665,0.83,0.9977,0.991,0.9,0.7,1.6266
+midpoint,gold,0.2,2000,21.02,5.0,135.0,274,0.0288,0.5995,0.521,7.136,6.0715,0.9948,0.9831,0.9,0.6,2.3726
+midpoint,model,0.1,2000,0.9135,0.0,12.0,21,0.0018,0.092,0.092,0.9135,0.7925,0.9988,0.9925,1.0,0.8,1.1863
+midpoint,model,0.2,2000,15.02,6.0,85.0,178,0.0302,0.5995,0.521,6.148,5.8125,0.9948,0.9841,1.0,0.8,1.9843
+edge,gold,0.1,2000,183.8785,192.0,366.0,366,0.2515,0.9195,0.507,7.098,27.0895,0.9942,0.9903,0.8,0.6,2.01
+edge,gold,0.2,2000,184.4955,193.0,366.0,371,0.2524,0.9295,0.5695,7.715,27.45,0.9934,0.986,0.8,0.6,2.3802
+edge,model,0.1,2000,118.6,119.0,236.0,236,0.2386,0.9195,0.507,6.084,24.571,0.9956,0.9916,0.9,0.8,1.5015
+edge,model,0.2,2000,119.1355,120.0,236.0,239,0.2397,0.9295,0.5695,6.6195,24.97,0.9941,0.9871,0.9,0.8,1.939
