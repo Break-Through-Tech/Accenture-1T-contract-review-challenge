@@ -15,7 +15,7 @@ An NLP pipeline that reads commercial contracts, finds the clauses legal and pro
 | Arpita Goradia | [@arpita-goradia](https://github.com/arpita-goradia) | TF-IDF multi-label baseline (Task 7), final Legal-BERT training pipeline and the single locked test run (Task 13) |
 | Inika Goyal | [@Inika-Goyal](https://github.com/Inika-Goyal) | Keyword / rule baseline (Task 8), class-imbalance experiment that selected `pos_weight` (Task 12) |
 | Nia Lam | [@nlam50](https://github.com/nlam50) | Priority scoping notebook (Task 4), chunk labeling and validation (Task 6), encoder and tokenizer model selection (Task 10) |
-| Stephanie Nicolaescu | [@snic29](https://github.com/snic29) | Exploratory data analysis (Stage 2), sampled test-set mistake analysis and November recommendations |
+| Stephanie Nicolaescu | [@snic29](https://github.com/snic29) | Exploratory data analysis (Stage 2), sampled test-set mistake analysis and November recommendations, risk validation and sensitivity analysis with the resulting risk-scorer fixes (`src/risk_validation.py`, Task 20) |
 | Wayne Simmons | [@WayneS0628](https://github.com/WayneS0628) | Stage 1 CUAD loader and cleaning (`src/cuad_data.py`, `notebooks/datacleaning.ipynb`), project environment (`pyproject.toml`, `uv.lock`), shared evaluation module with per-category threshold tuning and contract-grouped CV folds (`src/evaluation.py`, Task 9), risk rubric and advisor reference set for risk scoring (Milestone 3) |
 
 ---
@@ -241,7 +241,7 @@ Each task has a write-up in [`docs/`](docs/) with the exact commands, decisions 
 
 ## 🚀 Next Steps
 
-- **Risk-scoring layer (November).** An explainable rule-based Low / Medium / High score per clause, rolled up into a contract triage score, validated by Spearman correlation and bucket agreement against the advisor's hand-ranked clauses, plus a sensitivity check on the High / Medium boundary.
+- **Advisor check of the risk rubric.** The rule-based risk layer is built and validated against the rubric applied to CUAD gold spans ([risk validation](docs/risk-validation.md): Spearman 0.91, κ 0.99 on detected clauses, High-risk precision 0.83 / recall 0.69, High/Medium boundary stable to ±10%). A 25–30 clause advisor sample would test the rubric itself, especially whether every Uncapped Liability clause should be High.
 - **Calibrate probabilities** before using them as risk inputs.
 - **Targeted fixes for confused clause families** (Cap vs. Uncapped Liability, Exclusivity vs. Non-Compete) through post-processing rules and an annotation-quality pass on the weakest categories.
 - **More seeds** to firm up the model-selection and final results.

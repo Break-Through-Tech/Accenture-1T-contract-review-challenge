@@ -1,0 +1,5 @@
+gold,None,Low,Medium,High
+None,12,0,0,0
+Low,0,5,1,0
+Medium,2,4,64,1
+High,0,0,3,10
