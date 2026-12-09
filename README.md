@@ -10,19 +10,19 @@ An NLP pipeline that reads commercial contracts, finds the clauses legal and pro
 
 | Name | GitHub Handle | Contribution |
 |---|---|---|
-| Nia Bardavelidze | [@NiaBiaCodes](https://github.com/NiaBiaCodes) | Masked multi-label BERT training pipeline (`src/train.py`, `src/model.py`, `src/loss.py`) and Colab launcher |
-| Thierno Diallo | [@nothier7](https://github.com/nothier7) | Chunking strategy experiment (Task 5), chunking implementation and export (Task 6), contract-level evaluation report with bootstrap intervals (Task 14) |
-| Arpita Goradia | [@arpita-goradia](https://github.com/arpita-goradia) | TF-IDF multi-label baseline (Task 7), final Legal-BERT training pipeline and the single locked test run (Task 13) |
+| Nia Bardavelidze | [@NiaBiaCodes](https://github.com/NiaBiaCodes) | Masked multi-label BERT training pipeline (`src/train.py`, `src/model.py`, `src/loss.py`) and Colab launcher, regression tests for the risk rubric rules (Task 17) |
+| Thierno Diallo | [@nothier7](https://github.com/nothier7) | Chunking strategy experiment (Task 5), chunking implementation and export (Task 6), contract-level evaluation report with bootstrap intervals (Task 14), risk scoring rubric (`docs/risk-rubric.md`, Task 16) |
+| Arpita Goradia | [@arpita-goradia](https://github.com/arpita-goradia) | TF-IDF multi-label baseline (Task 7), final Legal-BERT training pipeline and the single locked test run (Task 13), clause register with evidence excerpts (`src/clause_register.py`, Task 18) |
 | Inika Goyal | [@Inika-Goyal](https://github.com/Inika-Goyal) | Keyword / rule baseline (Task 8), class-imbalance experiment that selected `pos_weight` (Task 12) |
-| Nia Lam | [@nlam50](https://github.com/nlam50) | Priority scoping notebook (Task 4), chunk labeling and validation (Task 6), encoder and tokenizer model selection (Task 10) |
+| Nia Lam | [@nlam50](https://github.com/nlam50) | Priority scoping notebook (Task 4), chunk labeling and validation (Task 6), encoder and tokenizer model selection (Task 10), contract triage pipeline and ranking (`src/triage.py`, `scripts/triage_pipeline.py`, Task 19) |
 | Stephanie Nicolaescu | [@snic29](https://github.com/snic29) | Exploratory data analysis (Stage 2), sampled test-set mistake analysis and November recommendations, risk validation and sensitivity analysis with the resulting risk-scorer fixes (`src/risk_validation.py`, Task 20) |
-| Wayne Simmons | [@WayneS0628](https://github.com/WayneS0628) | Stage 1 CUAD loader and cleaning (`src/cuad_data.py`, `notebooks/datacleaning.ipynb`), project environment (`pyproject.toml`, `uv.lock`), shared evaluation module with per-category threshold tuning and contract-grouped CV folds (`src/evaluation.py`, Task 9), risk rubric and advisor reference set for risk scoring (Milestone 3) |
+| Wayne Simmons | [@WayneS0628](https://github.com/WayneS0628) | Stage 1 CUAD loader and cleaning (`src/cuad_data.py`, `notebooks/datacleaning.ipynb`), project environment (`pyproject.toml`, `uv.lock`), shared evaluation module with per-category threshold tuning and contract-grouped CV folds (`src/evaluation.py`, Task 9), rule-based risk scorer configuration (`src/risk.py`, Task 17) |
 
 ---
 
 ## 🎯 Project Highlights
 
-- Fine-tuned **Legal-BERT** (`nlpaueb/legal-bert-base-uncased`) for multi-label clause classification over 510 contracts and 10 advisor-priority clause categories.
+- Fine-tuned **Legal-BERT** (`nlpaueb/legal-bert-base-uncased`) for multi-label clause classification over 510 contracts and 10 priority clause categories.
 - Reached **0.803 chunk macro F1** and **0.896 contract macro F1** on the official held-out test split, beating TF-IDF in **all 10 categories**.
 - Lifted the hardest categories the most: **Change Of Control 0.44 → 0.72**, **Termination For Convenience 0.55 → 0.75**, **Exclusivity 0.51 → 0.69** F1.
 - Kept evaluation honest: one shared scoring module for every model, thresholds tuned only on out-of-fold training predictions, contract-grouped folds to prevent leakage, and a test split that the code **refuses to score twice**.
@@ -40,7 +40,7 @@ An NLP pipeline that reads commercial contracts, finds the clauses legal and pro
 
 **Why it matters.** Legal and procurement teams review tens of thousands of contracts a year, and only a small share of clauses carry real risk (uncapped liability, change of control, exclusivity, and so on). A triage tool that surfaces those clauses with evidence lets reviewers prioritize which contracts to open first instead of reading every page.
 
-**Scope.** We focus on 10 advisor-priority categories out of CUAD's 41:
+**Scope.** We focus on 10 priority categories out of CUAD's 41, chosen from our EDA and legal research: common enough to learn from, but not so common that they carry no risk signal:
 
 `Cap On Liability` · `Uncapped Liability` · `Governing Law` · `Anti-Assignment` · `Change Of Control` · `Termination For Convenience` · `Exclusivity` · `Non-Compete` · `Renewal Term` · `Audit Rights`
 
@@ -287,7 +287,7 @@ Each task has a write-up in [`docs/`](docs/) with the exact commands, decisions 
 
 The project is complete. These are the most useful extensions:
 
-- **Advisor check of the risk rubric.** A 25–30 clause sample hand-ranked by the advisor would test the rubric itself, which our validation cannot do. The main question is whether every Uncapped Liability clause should be High.
+- **Expert check of the risk rubric.** A 25–30 clause sample hand-ranked by legal experts would test the rubric itself, which our validation cannot do. The main question is whether every Uncapped Liability clause should be High.
 - **Detection recall for Uncapped Liability**, the main source of missed High-risk clauses.
 - **A stronger scorer:** check who holds a right, negation, and conditions stated in an earlier sentence.
 - **Calibrate probabilities** before using them as risk inputs.
