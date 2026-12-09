@@ -144,16 +144,34 @@ def build_spans(raw) -> pd.DataFrame:
     ).reset_index(drop=True)
 
 
-def build_grid(contracts: pd.DataFrame, spans: pd.DataFrame) -> pd.DataFrame:
+def build_categories(raw) -> list[str]:
+    """
+    Every category the split asks about, taken from the qa ids.
+
+    Using the questions rather than the answers matters: a category with no
+    highlights in a split (Price Restrictions in test.json) has no span rows,
+    but it is still a question every contract answers with "absent".
+    """
+    return sorted({category_from_id(qa["id"]) for _, _, qas in _iter_docs(raw) for qa in qas})
+
+
+def build_grid(
+    contracts: pd.DataFrame, spans: pd.DataFrame, categories: list[str] | None = None
+) -> pd.DataFrame:
     """
     Every contract x category pair, including the zeros.
 
     spans cannot answer 'which contracts are MISSING a liability cap' because
     absence is not a row. This table makes absence explicit, which the class
     imbalance analysis and the missing-clause risk signal both need.
+
+    Pass `categories` (from build_categories) so a category with no spans in
+    this split still gets its all-zero rows. Without it, categories come from
+    the spans, which silently drops any category nobody highlighted.
     """
     titles = contracts["contract"].tolist()
-    categories = sorted(spans["category"].unique())
+    if categories is None:
+        categories = sorted(spans["category"].unique())
     grid = pd.DataFrame(
         itertools.product(titles, categories), columns=["contract", "category"]
     )
@@ -213,7 +231,7 @@ def build_split(name: str, raw_dir: Path | None = None) -> Split:
 
     contracts = build_contracts(raw)
     spans = add_quality_flags(build_spans(raw))
-    grid = build_grid(contracts, spans)
+    grid = build_grid(contracts, spans, build_categories(raw))
 
     bad = verify_offsets(contracts, spans)
     if bad:
